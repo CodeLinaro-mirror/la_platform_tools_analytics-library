@@ -847,6 +847,7 @@ enum VariantApiArtifactType {
     TEST_SUITE_RESULT_FILE = 29;
     R8_REPORT_HTML = 30;
     R8_REPORT_PB = 31;
+    R8_METADATA = 32;
 }
 
 enum VariantMethodType {
