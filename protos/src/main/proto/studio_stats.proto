@@ -21915,6 +21915,17 @@ message SkillsEvent {
     FIRESTORE_RULES_CREATION = 40;
     XCODE_PROJECT_SETUP = 41;
     ANDROID_JOURNEYS = 42;
+    // UI skills bundled with the Android Studio AI plugin: Compose Preview.
+    CHANGE_COMPOSE_UI = 43;
+    COMPOSE_CODING_STANDARDS = 44;
+    COMPOSE_IMAGE_TO_CODE = 45;
+    COMPOSE_PREVIEW_GENERATOR = 46;
+    FIX_COMPOSE_PREVIEW_ISSUES = 47;
+    WEAR_OS_RESPONSIVE_UI = 48;
+    // UI skills bundled with the Android Studio AI plugin: XML Views to Compose
+    // migration and UI testing.
+    MIGRATE_XML_TO_COMPOSE = 49;
+    ANDROID_UI_TESTING = 50;
   }
 }
 
