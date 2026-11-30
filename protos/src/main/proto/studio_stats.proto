@@ -8827,6 +8827,9 @@ message TaskFailedMetadata {
       SHARK_ANALYSIS_OOM = 4;
       SHARK_ANALYSIS_EXCEPTION = 5;
       PARSING_FAILURE = 6;
+      UNSUPPORTED_LEAKCANARY_VERSION = 7;
+      ON_DEVICE_SAVE_FAILED = 8;
+      ON_DEVICE_RESULT_READ_FAILED = 9;
     }
     optional ErrorCode error_code = 1;
   }
