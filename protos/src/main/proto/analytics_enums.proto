@@ -457,6 +457,7 @@ enum GradleTaskExecutionType {
     GENERATE_COMPOSE_PREVIEW_RUNFILES = 370;
     EXTRACT_JAVA_RES = 371;
     COVERAGE_CLASS_LIST = 372;
+    COVERAGE_METADATA = 373;
 }
 
 enum BooleanOption {
