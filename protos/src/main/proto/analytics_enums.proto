@@ -1098,6 +1098,7 @@ enum VariantPropertiesMethodType {
     WITH_TEST_TASK_PROVIDER = 197;
     DYNAMIC_FEATURE_CLASSES = 198;
     VARIANT_FEATURE_FLAGS = 199;
+    SIGNING_CONFIG_CERTIFICATE = 200;
 }
 
 enum ModulePropertyKeys {
