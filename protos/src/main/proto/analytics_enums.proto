@@ -456,6 +456,7 @@ enum GradleTaskExecutionType {
     REDIRECT_IDE_BUNDLE_OUTPUTS = 369;
     GENERATE_COMPOSE_PREVIEW_RUNFILES = 370;
     EXTRACT_JAVA_RES = 371;
+    COVERAGE_CLASS_LIST = 372;
 }
 
 enum BooleanOption {
@@ -706,6 +707,7 @@ enum BooleanOption {
     SCREENSHOT_TEST_USE_SOURCE_REFERENCE_DIRECTORIES = 244;
     ENABLE_MARKDOWN_TEST_REPORT = 245;
     ENABLE_SHARED_LIBRARIES = 246;
+    R8_IGNORE_VERSION_COMPATIBILITY_CHECK = 247;
 }
 
 enum OptionalBooleanOption {
@@ -845,6 +847,7 @@ enum VariantApiArtifactType {
     TEST_SUITE_RESULT_FILE = 29;
     R8_REPORT_HTML = 30;
     R8_REPORT_PB = 31;
+    R8_METADATA = 32;
 }
 
 enum VariantMethodType {
