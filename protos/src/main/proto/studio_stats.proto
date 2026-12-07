@@ -14729,6 +14729,7 @@ message UpgradeAssistantComponentInfo {
     KOTLIN20_COMPOSE = 63;
     REMOVE_EMULATOR_SNAPSHOTS = 64;
     DYNAMIC_FEATURE_CONSUMER_PROGUARD_FILES = 65;
+    BLOCK_USE_ANDROIDX_PROPERTY_PRESENT = 66;
   }
 
   message Java8DefaultProcessorSettings {
