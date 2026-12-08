@@ -458,6 +458,7 @@ enum GradleTaskExecutionType {
     EXTRACT_JAVA_RES = 371;
     COVERAGE_CLASS_LIST = 372;
     COVERAGE_METADATA = 373;
+    COLLECT_JACOCO_CLASSPATH = 374;
 }
 
 enum BooleanOption {
