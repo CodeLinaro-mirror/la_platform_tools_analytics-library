@@ -3585,7 +3585,8 @@ message EmulatorFeatureFlagState {
     XR_HAND_AND_EYE_POINTERS = 141;
     XR_STATUS_LED = 142;
     VULKAN_USE_DEDICATED_AHB_MEMORY_TYPE = 143;
-    // Next tag: 144
+    VULKAN_PROCESS_ISOLATION = 144;
+    // Next tag: 145
   }
   // Which features were enabled by default or through the server-side config.
   repeated EmulatorFeatureFlag attempted_enabled_feature_flags = 1;
@@ -7192,6 +7193,14 @@ message EditorPickerEvent {
         DEVICE_CUTOUT = 18;
         // System Navigation of Device in the Preview panel
         DEVICE_NAVIGATION = 19;
+        // Expand axis of Device in the Preview panel
+        DEVICE_EXPAND = 20;
+        // Max width when expanding a Device horizontally in the Preview panel
+        DEVICE_MAX_WIDTH = 21;
+        // Max height when expanding a Device vertically in the Preview panel
+        DEVICE_MAX_HEIGHT = 22;
+        // Initial scroll target of Device in the Preview panel
+        DEVICE_SCROLL_TO = 23;
       }
 
       // Typical device targets for Android applications
@@ -7276,6 +7285,16 @@ message EditorPickerEvent {
         NAVIGATION_BUTTONS = 27;
         // Set system navigation to 'gesture'
         NAVIGATION_GESTURE = 28;
+        // Set expand axis to 'none'
+        EXPAND_NONE = 29;
+        // Set expand axis to 'vertical'
+        EXPAND_VERTICAL = 30;
+        // Set expand axis to 'horizontal'
+        EXPAND_HORIZONTAL = 31;
+        // Set scroll target to 'none'
+        SCROLL_TO_NONE = 32;
+        // Set scroll target to 'end'
+        SCROLL_TO_END = 33;
       }
 
       // Parameter modified
@@ -8809,6 +8828,9 @@ message TaskFailedMetadata {
       SHARK_ANALYSIS_OOM = 4;
       SHARK_ANALYSIS_EXCEPTION = 5;
       PARSING_FAILURE = 6;
+      UNSUPPORTED_LEAKCANARY_VERSION = 7;
+      ON_DEVICE_SAVE_FAILED = 8;
+      ON_DEVICE_RESULT_READ_FAILED = 9;
     }
     optional ErrorCode error_code = 1;
   }
@@ -13076,6 +13098,37 @@ message PreviewRefreshEvent {
     // Simple class name of the exception thrown in a render error, e.g.
     // IllegalStateException or ClassNotFoundException
     optional string render_exception_simple_name = 5;
+
+    // Expand/scrollTo device spec usage and limit diagnostics for this render.
+    // Only set when the preview uses expand, maxHeight/maxWidth, or scrollTo.
+    message DeviceSpecRenderInfo {
+      enum ExpandAxis {
+        EXPAND_AXIS_UNSPECIFIED = 0;
+        VERTICAL = 1;
+        HORIZONTAL = 2;
+      }
+
+      enum ScrollTo {
+        SCROLL_TO_UNSPECIFIED = 0;
+        END = 1;
+      }
+
+      optional ExpandAxis expand_axis = 1;
+      // True if maxHeight or maxWidth was explicitly set in the device spec.
+      optional bool has_custom_max_size = 2;
+      optional ScrollTo scroll_to = 3;
+      // True if an expanded render reached the effective maxHeight/maxWidth cap
+      // (or the default 4096px cap).
+      optional bool hit_expand_size_cap = 4;
+      // True if the measured layout exceeded RenderTask.MAX_IMAGE_SIZE (8 MP)
+      // and the rendered bitmap was downscaled.
+      optional bool hit_max_image_size_limit = 5;
+      // True if the project's ui-tooling did not support the requested
+      // expand/scrollTo parameter(s) and triggered the fallback warning.
+      optional bool unsupported_ui_tooling_fallback = 6;
+    }
+
+    optional DeviceSpecRenderInfo device_spec_render_info = 6;
   }
 }
 
@@ -14643,8 +14696,7 @@ message UpgradeAssistantComponentInfo {
     SHADERS_DEFAULT = 30;
     MIGRATE_TEST_COVERAGE_ENABLED = 31;
     USE_ANDROIDX_DEFAULT = 32;
-    EXCLUDE_LIBRARY_COMPONENTS_FROM_CONSTRAINTS_DEFAULT = 33
-        [deprecated = true];
+    EXCLUDE_LIBRARY_COMPONENTS_FROM_CONSTRAINTS_DEFAULT = 33;
     RES_VALUES_DEFAULT = 34;
     BLOCK_AIDL_PROPERTY_PRESENT = 35;
     BLOCK_RENDER_SCRIPT_PROPERTY_PRESENT = 36;
@@ -18400,6 +18452,27 @@ message GeminiTelemetryEvent {
     // open in both the tool window and an agent tab is attributed per turn,
     // to whichever timeline started it.
     optional ActivitySurface activity_surface = 13;
+
+    // Where in Studio the conversation was started.
+    enum ConversationOrigin {
+      // Default unset value.
+      CONVERSATION_ORIGIN_UNSPECIFIED = 0;
+      // Started by the user from the agent chat.
+      CHAT = 1;
+      // Started by the New Project Agent from the new project wizard.
+      NEW_PROJECT_AGENT = 2;
+      // Started by the Import Project flow.
+      IMPORT_PROJECT = 3;
+      // Started from another entry point that does not have its own value
+      // yet, such as "Fix with AI", Logcat or a deep link.
+      OTHER_ORIGIN = 4;
+    }
+
+    // Where in Studio the conversation this event belongs to was started. Set
+    // on every event with root_trajectory_id and always the same for a given
+    // root_trajectory_id. Stored with the conversation, so it survives IDE
+    // restarts. Applies to both the built-in agent and ACP agents.
+    optional ConversationOrigin conversation_origin = 14;
   }
 
   // Details of the agent used for a conversation: either the built-in agent or
@@ -18621,6 +18694,9 @@ message GeminiTelemetryEvent {
       // Ties together events belonging to the same user query turn.
       // Synthetically generated in metrics for log analysis.
       optional string user_query_id = 4;
+      // JSON-RPC error code returned by an ACP agent when the query failed
+      // (e.g., -32000, -32603). Unset otherwise.
+      optional int32 json_rpc_error_code = 5;
     }
 
     // Tracks inference configuration changes within the chat tool window.
@@ -21842,6 +21918,17 @@ message SkillsEvent {
     FIRESTORE_RULES_CREATION = 40;
     XCODE_PROJECT_SETUP = 41;
     ANDROID_JOURNEYS = 42;
+    // UI skills bundled with the Android Studio AI plugin: Compose Preview.
+    CHANGE_COMPOSE_UI = 43;
+    COMPOSE_CODING_STANDARDS = 44;
+    COMPOSE_IMAGE_TO_CODE = 45;
+    COMPOSE_PREVIEW_GENERATOR = 46;
+    FIX_COMPOSE_PREVIEW_ISSUES = 47;
+    WEAR_OS_RESPONSIVE_UI = 48;
+    // UI skills bundled with the Android Studio AI plugin: XML Views to Compose
+    // migration and UI testing.
+    MIGRATE_XML_TO_COMPOSE = 49;
+    ANDROID_UI_TESTING = 50;
   }
 }
 
