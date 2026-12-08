@@ -8815,6 +8815,8 @@ message TaskFailedMetadata {
       APP_CONTEXT_NULL = 2;
       LIBRARY_NOT_INSTALLED_TIMEOUT = 3;
       TRANSPORT_TIMEOUT = 4;
+      LIBRARY_REFLECTION_FAILED = 5;
+      COMMAND_SEND_FAILED = 6;
     }
     optional ErrorCode error_code = 1;
   }
@@ -9052,6 +9054,33 @@ message LeakCanaryTaskMetadata {
     optional int64 hprof_download_duration_ms = 11;
   }
   optional LeakAnalysis leak_analysis = 4;
+
+  message Warning {
+    enum WarningCode {
+      UNKNOWN_WARNING = 0;
+      ON_DEVICE_HEAP_DUMP_FAILED = 1;
+      ON_DEVICE_SAVE_FAILED = 2;
+      ON_DEVICE_RESULT_READ_FAILED = 3;
+    }
+    optional WarningCode code = 1;
+  }
+  optional Warning warning = 5;
+
+  message PreStartCheck {
+    enum CheckResult {
+      UNKNOWN_CHECK_RESULT = 0;
+      AGENT_ATTACH_FAILED = 1;
+      TRANSPORT_TIMEOUT = 2;
+      LIBRARY_NOT_INSTALLED_TIMEOUT = 3;
+      LIBRARY_REFLECTION_FAILED = 4;
+      COMMAND_SEND_FAILED = 5;
+      PASSED = 6;
+    }
+    optional CheckResult result = 1;
+  }
+  optional PreStartCheck pre_start_check = 6;
+
+  optional bool manual_trace_received = 7;
 }
 
 // Android Profiler metrics
