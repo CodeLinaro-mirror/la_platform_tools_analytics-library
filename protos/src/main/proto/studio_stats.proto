@@ -14759,6 +14759,7 @@ message UpgradeAssistantComponentInfo {
     REMOVE_EMULATOR_SNAPSHOTS = 64;
     DYNAMIC_FEATURE_CONSUMER_PROGUARD_FILES = 65;
     BLOCK_USE_ANDROIDX_PROPERTY_PRESENT = 66;
+    REMOVE_RENDER_SCRIPT_DSL = 67;
   }
 
   message Java8DefaultProcessorSettings {
