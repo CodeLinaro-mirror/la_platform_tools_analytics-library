@@ -18725,8 +18725,9 @@ message GeminiTelemetryEvent {
       // Ties together events belonging to the same user query turn.
       // Synthetically generated in metrics for log analysis.
       optional string user_query_id = 4;
-      // JSON-RPC error code returned by an ACP agent when the query failed
-      // (e.g., -32000, -32603). Unset otherwise.
+      // More granular JSON-RPC error code from the cause chain of
+      // `exception_class_name` when an ACP agent fails a query (e.g., -32000,
+      // -32603). Only set alongside `exception_class_name`, never on its own.
       optional int32 json_rpc_error_code = 5;
     }
 
