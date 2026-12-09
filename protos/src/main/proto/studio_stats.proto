@@ -21814,6 +21814,7 @@ message SkillsEvent {
     Activation activation = 2 [lazy = true];
     Discovery discovery = 3 [lazy = true];
     UserAction user_action = 4 [lazy = true];
+    DuplicateSkillDetection duplicate_skill_detection = 5 [lazy = true];
   }
 
   // Details about the skill activated by the agent.
@@ -21855,6 +21856,14 @@ message SkillsEvent {
     optional ActionStatus action_status = 9;
   }
 
+  // Metrics for detecting duplicate skill names across or within catalogs.
+  message DuplicateSkillDetection {
+    // The context in which duplicate skill names were detected.
+    optional DuplicateSource source = 1;
+    // Number of distinct skill names with duplicates detected.
+    optional int32 duplicate_count = 2;
+  }
+
   // The type of skill.
   enum SkillType {
     UNKNOWN = 0;
@@ -21894,6 +21903,18 @@ message SkillsEvent {
     ACTION_STATUS_SUCCESS = 1;
     // Emitted when the user action fails.
     ACTION_STATUS_FAILED = 2;
+  }
+
+  // Source of a duplicate skill name detection.
+  enum DuplicateSource {
+    UNKNOWN_DUPLICATE_SOURCE = 0;
+    // Multiple catalogs expose skills with the same name.
+    DUPLICATE_SOURCE_CROSS_CATALOG = 1;
+    // A catalog skill shares a name with an already-installed skill from
+    // another catalog or local source.
+    DUPLICATE_SOURCE_INSTALLED_CONFLICT = 2;
+    // A single catalog repository declares multiple skills with the same name.
+    DUPLICATE_SOURCE_INTRA_CATALOG = 3;
   }
 
   // Entry points from which the Skills Manager UX is opened.
