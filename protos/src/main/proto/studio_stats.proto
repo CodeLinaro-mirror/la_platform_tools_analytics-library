@@ -18877,6 +18877,31 @@ message GeminiTelemetryEvent {
       optional ModelProfileType model_profile_type = 5;
     }
 
+    // Logged when the user forks a conversation from the Fork button.
+    // EventEnvelope.trajectory_id maps to the source conversation (its agent
+    // and activity_surface are also on EventEnvelope).
+    message ConversationForkEvent {
+      // Agent the forked conversation continues with. Unknown or custom agents
+      // map to OTHER.
+      optional AgentInfo.AgentType target_agent_type = 1;
+      // 0-based index of the last step copied into the fork in the source
+      // trajectory. Equal to total_step_count - 1 for a whole-conversation
+      // fork; unset if the checkpoint step cannot be determined or the
+      // trajectory has no steps.
+      optional int32 checkpoint_step_index = 2;
+      // Total number of steps in the source conversation trajectory at fork
+      // time.
+      optional int32 total_step_count = 3;
+      // Trajectory ID of the newly created forked conversation (the source
+      // conversation is in EventEnvelope.trajectory_id). Unset if the fork
+      // failed.
+      optional string forked_trajectory_id = 4;
+      // Elapsed time of the fork operation (hydrating, copying blobs, and
+      // persisting the forked conversation) in milliseconds. Excludes any
+      // subsequent target agent installation.
+      optional int64 latency_ms = 5;
+    }
+
     oneof event {
       ChangesDrawerEvent changes_drawer_event = 1;
       GuidedModeEvent guided_mode_event = 2;
@@ -18884,6 +18909,7 @@ message GeminiTelemetryEvent {
       UserQueryFinished user_query_finished = 4;
       ModelPickerEvent model_picker_event = 5;
       ThinkingLevelPickerEvent thinking_level_picker_event = 6;
+      ConversationForkEvent conversation_fork_event = 7;
     }
   }
 
