@@ -2,6 +2,8 @@ syntax = "proto2";
 
 package android_studio;
 
+import "model_registry.proto";
+
 option java_package = "com.google.wireless.android.sdk.stats";
 option java_outer_classname = "AndroidStudioStatsLoggedIn";
 option java_multiple_files = true;
@@ -37,6 +39,8 @@ message AndroidStudioEventLoggedIn {
   optional NextEditPredictionEventLoggedIn next_edit_prediction_event = 241
       [lazy = true];
   optional SkillsEventLoggedIn skills_event = 249 [lazy = true];
+  optional GeminiTelemetryEventLoggedIn gemini_telemetry_event = 255
+      [lazy = true];
 }
 
 // Reports aggregated information about how users invoke available UI actions.
@@ -538,5 +542,72 @@ message SkillsEventLoggedIn {
     PRE_BUILT = 1;
     // Local project skills directory.
     USER_DEFINED = 2;
+  }
+}
+
+message GeminiTelemetryEventLoggedIn {
+  // Metadata about the event. Unlike GeminiTelemetryEvent.EventEnvelope, this
+  // carries no trajectory, request or query ids, only the agent and the model.
+  optional EventEnvelope envelope = 1;
+
+  oneof domain {
+    // UI events holding user interactions, notifications, etc.
+    UiEvent ui_event = 3;
+  }
+
+  // The envelope holds metadata about the event: the agent (built-in or ACP)
+  // and the model used.
+  message EventEnvelope {
+    // Details of the agent (built-in or ACP) used for this event.
+    optional AgentInfo agent_info = 11;
+
+    // Model used for this event, from the known model registry
+    // (google3/logs/proto/wireless/android/sdk/stats/model_registry.proto).
+    // - Built-in agent (agent_info.agent_type == BUILT_IN): the model selected
+    //   in Studio's model picker.
+    // - ACP agents: the agent's current model, as reported through its ACP
+    //   `model` config option.
+    // Model ids that do not match a registry entry are reported with the
+    // provider's `*_UNKNOWN` value or `MODEL_UNKNOWN`.
+    optional Model model = 12;
+  }
+
+  // Details of the agent used for a conversation: either the built-in agent or
+  // an external agent connected over ACP (Agent Client Protocol).
+  message AgentInfo {
+    // The agent backend. Not to be confused with SmlAgentType, which describes
+    // the kind of task handled by the built-in agent.
+    enum AgentType {
+      // Default unset value.
+      AGENT_TYPE_UNSPECIFIED = 0;
+      // android-studio-agent-v2
+      BUILT_IN = 1;
+      // claude-acp
+      CLAUDE_CODE = 2;
+      // codex-acp
+      CODEX = 3;
+      // antigravity-acp
+      ANTIGRAVITY = 4;
+      // opencode
+      OPENCODE = 5;
+      // github-copilot-cli
+      COPILOT = 6;
+      // jetski
+      JETSKI = 8;
+      // All other agents.
+      OTHER = 7;
+    }
+
+    // Standardized enum for known registry agents (avoids PII from custom
+    // agent names).
+    optional AgentType agent_type = 1;
+  }
+
+  message UiEvent {
+    message UserQueryStarted {}
+
+    oneof event {
+      UserQueryStarted user_query_started = 3;
+    }
   }
 }
