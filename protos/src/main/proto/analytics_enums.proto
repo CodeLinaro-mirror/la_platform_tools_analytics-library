@@ -457,6 +457,7 @@ enum GradleTaskExecutionType {
     GENERATE_COMPOSE_PREVIEW_RUNFILES = 370;
     EXTRACT_JAVA_RES = 371;
     COVERAGE_CLASS_LIST = 372;
+    COVERAGE_METADATA = 373;
 }
 
 enum BooleanOption {
@@ -1094,6 +1095,7 @@ enum VariantPropertiesMethodType {
     SIGNING_CONFIG_FROM_CONFIG_PROVIDER = 195;
     TEST_SUITE_REQUIRES_UPDATE_TASK = 196;
     WITH_TEST_TASK_PROVIDER = 197;
+    DYNAMIC_FEATURE_CLASSES = 198;
 }
 
 enum ModulePropertyKeys {
